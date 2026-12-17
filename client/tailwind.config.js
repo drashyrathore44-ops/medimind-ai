@@ -1,0 +1,1 @@
+export default { content: ["./index.html", "./src/**/*.{js,jsx}"], theme: { extend: { fontFamily: { sans: ["Figtree", "system-ui", "sans-serif"] }, colors: { ink: "#12303f", brand: { 50: "#eff7ff", 100: "#dbeeff", 500: "#2f80d1", 600: "#1f69b5" }, teal2: { 50: "#e9faf7", 500: "#14a89a", 600: "#0e8a7f" } } } }, plugins: [] };
