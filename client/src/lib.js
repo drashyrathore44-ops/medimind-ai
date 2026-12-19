@@ -1,10 +1,21 @@
 import { useEffect, useState } from "react";
 export async function askAI(messages, mode = "chat") {
   let res;
-  try { res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages, mode }) }); }
-  catch { throw new Error("Cannot reach the server. Make sure the backend is running on port 5000."); }
+
+  try {
+    res = await fetch("https://medimind-ai-p5us.onrender.com/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages, mode })
+    });
+  } catch {
+    throw new Error("Cannot reach the server. Please try again.");
+  }
+
   const data = await res.json().catch(() => ({}));
+
   if (!res.ok) throw new Error(data.error || "Request failed.");
+
   return data.reply;
 }
 export function useStored(key, initial) {
